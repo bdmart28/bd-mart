@@ -1,1 +1,65 @@
-<h2 style="margin-top:25px;">Our Products</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BD MART</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>BD MART</h1>
+  <p>Your Online Shopping Marketplace</p>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#products">Products</a>
+  <a href="#cart">Cart</a>
+</nav>
+
+<div class="container">
+
+  <h2>Welcome to BD MART</h2>
+  <p>Shop your favourite products online.</p>
+
+  <input type="text" id="search"
+  placeholder="Search products..."
+  oninput="searchProducts()">
+
+  <h2>Product Categories</h2>
+
+  <div class="categories">
+    <button onclick="filterCategory('All')">All Products</button>
+    <button onclick="filterCategory('Electronics')">Electronics</button>
+    <button onclick="filterCategory('Fashion')">Fashion</button>
+    <button onclick="filterCategory('Grocery')">Grocery</button>
+    <button onclick="filterCategory('Beauty')">Beauty</button>
+    <button onclick="filterCategory('Home & Kitchen')">Home & Kitchen</button>
+    <button onclick="filterCategory('Baby Products')">Baby Products</button>
+    <button onclick="filterCategory('Sports')">Sports</button>
+    <button onclick="filterCategory('Automotive')">Automotive</button>
+    <button onclick="filterCategory('Books')">Books</button>
+    <button onclick="filterCategory('Toys')">Toys</button>
+  </div>
+
+  <h2 style="margin-top:25px;">Our Products</h2>
+
+  <div id="products" class="products"></div>
+
+  <section id="cart">
+    <h2>Shopping Cart</h2>
+    <p>Cart Items: <span id="cart-count">0</span></p>
+    <p>Total: ৳ <span id="cart-total">0</span></p>
+  </section>
+
+</div>
+
+<footer>
+  <p>© 2026 BD MART. All Rights Reserved.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
