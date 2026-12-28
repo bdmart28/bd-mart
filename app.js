@@ -86,7 +86,15 @@ function searchProducts() {
     product.category.toLowerCase().includes(keyword)
   ));
 }
-
+function filterCategory(category) {
+  if (category === "All") {
+    showProducts(products);
+  } else {
+    showProducts(products.filter(product =>
+      product.category === category
+    ));
+  }
+}
 document.addEventListener("DOMContentLoaded", function() {
   showProducts();
   updateCart();
