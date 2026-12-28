@@ -166,3 +166,25 @@ footer {
     height: 190px;
   }
 }
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+  margin-bottom: 20px;
+}
+
+.categories button {
+  background: #008548;
+  color: white;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.categories button:hover {
+  background: #006b39;
+}
