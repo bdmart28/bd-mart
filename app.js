@@ -188,11 +188,10 @@ async function placeOrder() {
   document.getElementById("customer-address").value = "";
   document.getElementById("checkout-form").style.display = "none";
 }
-// ADMIN LOGIN
 async function adminLogin(email, password) {
   const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email: email,
-    password: password
+    email,
+    password
   });
 
   if (error) {
@@ -200,5 +199,20 @@ async function adminLogin(email, password) {
     return;
   }
 
-  alert("Admin login successful!");
+  const { data: factors, error: factorError } =
+    await supabaseClient.auth.mfa.listFactors();
+
+  if (factorError) {
+    alert("MFA check failed: " + factorError.message);
+    return;
+  }
+
+  const verified = factors.totp.find(f => f.status === "verified");
+
+  if (!verified) {
+    alert("Authenticator setup is not completed yet.");
+    return;
+  }
+
+  alert("Password accepted. Authenticator OTP verification is the next step.");
 }
