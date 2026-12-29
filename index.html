@@ -78,6 +78,28 @@
     <div id="product-details"></div>
   </div>
 </div>
+  <section id="admin-login">
+  <h2>BD MART Admin Login</h2>
+
+  <input
+    type="email"
+    id="admin-email"
+    placeholder="Admin Email"
+  >
+
+  <input
+    type="password"
+    id="admin-password"
+    placeholder="Password"
+  >
+
+  <button onclick="adminLogin(
+    document.getElementById('admin-email').value,
+    document.getElementById('admin-password').value
+  )">
+    Login
+  </button>
+  </section>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app.js?v=8"></script>
 </body>
