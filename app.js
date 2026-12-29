@@ -1,99 +1,7 @@
-
-const products = [
-  {name:"Smart Watch",price:1500,category:"Electronics",image:"smart-watch.jpg"},
-  {name:"Headphone",price:1200,category:"Electronics",image:"headphone.jpg"},
-  {name:"Bluetooth Speaker",price:1800,category:"Electronics",image:"bluetooth-speaker.jpg"},
-  {name:"Men T-Shirt",price:650,category:"Fashion",image:"men-t-shirt.jpg"},
-  {name:"Ladies Handbag",price:1200,category:"Fashion",image:"ladies-handbag.jpg"},
-  {name:"Sports Shoes",price:1800,category:"Fashion",image:"sports-shoes.jpg"},
-  {name:"Rice 5 KG",price:450,category:"Grocery",image:"rice-5kg.jpg"},
-  {name:"Cooking Oil",price:180,category:"Grocery",image:"cooking-oil.jpg"},
-  {name:"Fresh Fruits",price:300,category:"Grocery",image:"fresh-fruits.jpg"},
-  {name:"Face Cream",price:450,category:"Beauty",image:"face-cream.jpg"},
-  {name:"Perfume",price:950,category:"Beauty",image:"perfume.jpg"},
-  {name:"Skin Care Set",price:1200,category:"Beauty",image:"skin-care-set.jpg"},
-  {name:"Rice Cooker",price:2500,category:"Home & Kitchen",image:"rice-cooker.jpg"},
-  {name:"Electric Kettle",price:1100,category:"Home & Kitchen",image:"electric-kettle.jpg"},
-  {name:"Table Lamp",price:850,category:"Home & Kitchen",image:"table-lamp.jpg"},
-  {name:"Baby Dress",price:600,category:"Baby Products",image:"baby-dress.jpg"},
-  {name:"Baby Toy",price:350,category:"Baby Products",image:"baby-toy.jpg"},
-  {name:"Baby Stroller",price:4500,category:"Baby Products",image:"baby-stroller.jpg"},
-  {name:"Football",price:700,category:"Sports",image:"football.jpg"},
-  {name:"Cricket Bat",price:1500,category:"Sports",image:"cricket-bat.jpg"},
-  {name:"Gym Dumbbell",price:900,category:"Sports",image:"gym-dumbbell.jpg"},
-  {name:"Car Seat Cover",price:1800,category:"Automotive",image:"car-seat-cover.jpg"},
-  {name:"Car Charger",price:500,category:"Automotive",image:"car-charger.jpg"},
-  {name:"Car Cleaning Kit",price:750,category:"Automotive",image:"car-cleaning-kit.jpg"},
-  {name:"English Grammar Book",price:350,category:"Books",image:"english-grammar-book.jpg"},
-  {name:"Story Book",price:250,category:"Books",image:"story-book.jpg"},
-  {name:"Computer Learning",price:500,category:"Books",image:"computer-learning.jpg"},
-  {name:"Remote Control Car",price:1200,category:"Toys",image:"remote-control-car.jpg"},
-  {name:"Building Blocks",price:650,category:"Toys",image:"building-blocks.jpg"},
-  {name:"Teddy Bear",price:800,category:"Toys",image:"teddy-bear.jpg"}
-];
-let selectedCategory = "All";
-
-
-let cart = [];
-
-function showProducts(list = products) {
-  const container = document.getElementById("products");
-  if (!container) return;
-
-  container.innerHTML = list.map(product => `
-    <div class="product">
-      <img src="images/${product.image}"
-           alt="${product.name}"
-           style="width:100%;height:150px;object-fit:contain;margin-bottom:12px;">
-      <h3>${product.name}</h3>
-      <button onclick="showProductDetails('${product.name}')">
-  View Details
-</button>
-      <p>৳ ${product.price}</p>
-      <small>${product.category}</small>
-      <button onclick="addToCart('${product.name}')">
-        Add to Cart
-      </button>
-    </div>
-  `).join("");
-}
-function showProductDetails(name) {
-  const product = products.find(item => item.name === name);
-  if (!product) return;
-
-  const modal = document.getElementById("product-modal");
-  const details = document.getElementById("product-details");
-
-  details.innerHTML = `
-    <img src="images/${product.image}"
-         style="width:100%;height:220px;object-fit:contain;">
-    <h2>${product.name}</h2>
-    <h3>Price: ৳ ${product.price}</h3>
-    <p>Category: ${product.category}</p>
-    <button onclick="addToCart('${product.name}')">
-      Add to Cart
-    </button>
-  `;
-
-  modal.style.display = "flex";
-}
-
-function closeProductDetails() {
-  document.getElementById("product-modal").style.display = "none";
-}
-function addToCart(name) {
-  const product = products.find(item => item.name === name);
-  if (!product) return;
-
-  cart.push(product);
-  updateCart();
-  alert(name + " added to cart!");
-  closeProductDetails();
-}
-
 function updateCart() {
   const count = document.getElementById("cart-count");
   const total = document.getElementById("cart-total");
+  const cartProducts = document.getElementById("cart-products");
 
   if (count) count.textContent = cart.length;
 
@@ -102,29 +10,21 @@ function updateCart() {
       (sum, item) => sum + item.price, 0
     );
   }
-}
 
-function searchProducts() {
-  const input = document.getElementById("search");
-  if (!input) return;
-
-  const keyword = input.value.toLowerCase();
-
-  showProducts(products.filter(product =>
-    product.name.toLowerCase().includes(keyword) ||
-    product.category.toLowerCase().includes(keyword)
-  ));
-}
-function filterCategory(category) {
-  if (category === "All") {
-    showProducts(products);
-  } else {
-    showProducts(products.filter(product =>
-      product.category === category
-    ));
+  if (cartProducts) {
+    cartProducts.innerHTML = cart.map((item, index) => `
+      <div class="cart-item">
+        <h3>${item.name}</h3>
+        <p>Price: ৳ ${item.price}</p>
+        <button onclick="removeFromCart(${index})">
+          Remove
+        </button>
+      </div>
+    `).join("");
   }
 }
-document.addEventListener("DOMContentLoaded", function() {
-  showProducts();
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
   updateCart();
-});
+}
