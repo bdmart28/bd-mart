@@ -61,11 +61,25 @@ function showProductDetails(name) {
   const product = products.find(item => item.name === name);
   if (!product) return;
 
-  alert(
-    "Product: " + product.name +
-    "\nPrice: ৳" + product.price +
-    "\nCategory: " + product.category
-  );
+  const modal = document.getElementById("product-modal");
+  const details = document.getElementById("product-details");
+
+  details.innerHTML = `
+    <img src="images/${product.image}"
+         style="width:100%;height:220px;object-fit:contain;">
+    <h2>${product.name}</h2>
+    <h3>Price: ৳ ${product.price}</h3>
+    <p>Category: ${product.category}</p>
+    <button onclick="addToCart('${product.name}')">
+      Add to Cart
+    </button>
+  `;
+
+  modal.style.display = "flex";
+}
+
+function closeProductDetails() {
+  document.getElementById("product-modal").style.display = "none";
 }
 function addToCart(name) {
   const product = products.find(item => item.name === name);
