@@ -99,6 +99,34 @@
   )">
     Login
   </button>
+    <div id="mfa-setup" style="display:none;">
+  <h3>Setup Google Authenticator</h3>
+  <p>Scan QR Code using Google Authenticator.</p>
+  <div id="mfa-qr"></div>
+      <input
+  type="text"
+  id="setup-otp"
+  placeholder="Enter 6 digit OTP"
+  maxlength="6"
+  inputmode="numeric"
+>
+<button onclick="verifyAdminSetup()">
+  Verify Authenticator
+</button>
+    </div>
+    <div id="mfa-verify" style="display:none;">
+  <h3>Admin OTP Verification</h3>
+  <input
+    type="text"
+    id="admin-otp"
+    placeholder="Enter 6 digit OTP"
+    maxlength="6"
+    inputmode="numeric"
+  >
+  <button onclick="verifyAdminLogin()">
+    Verify & Login
+  </button>
+    </div>
   </section>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app.js?v=9"></script>
