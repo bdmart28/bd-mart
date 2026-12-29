@@ -132,3 +132,14 @@ document.addEventListener("DOMContentLoaded", function() {
   showProducts();
   updateCart();
 });
+function checkout() {
+  if (cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  alert("Checkout successful! Thank you for shopping with BD MART.");
+
+  cart = [];
+  updateCart();
+}
