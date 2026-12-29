@@ -296,5 +296,7 @@ async function verifyAdminLogin() {
   }
 
   document.getElementById("mfa-verify").style.display = "none";
-  alert("BD MART Admin Login Successful!");
+document.getElementById("admin-login").style.display = "none";
+document.getElementById("admin-dashboard").style.display = "block";
+alert("BD MART Admin Login Successful!");
 }
