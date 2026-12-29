@@ -46,6 +46,9 @@ function showProducts(list = products) {
            alt="${product.name}"
            style="width:100%;height:150px;object-fit:contain;margin-bottom:12px;">
       <h3>${product.name}</h3>
+      <button onclick="showProductDetails('${product.name}')">
+  View Details
+</button>
       <p>৳ ${product.price}</p>
       <small>${product.category}</small>
       <button onclick="addToCart('${product.name}')">
@@ -54,7 +57,16 @@ function showProducts(list = products) {
     </div>
   `).join("");
 }
+function showProductDetails(name) {
+  const product = products.find(item => item.name === name);
+  if (!product) return;
 
+  alert(
+    "Product: " + product.name +
+    "\nPrice: ৳" + product.price +
+    "\nCategory: " + product.category
+  );
+}
 function addToCart(name) {
   const product = products.find(item => item.name === name);
   if (!product) return;
