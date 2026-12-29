@@ -188,8 +188,11 @@ async function placeOrder() {
   document.getElementById("customer-address").value = "";
   document.getElementById("checkout-form").style.display = "none";
 }
+let pendingFactorId = null;
+let pendingChallengeId = null;
+
 async function adminLogin(email, password) {
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
+  const { error } = await supabaseClient.auth.signInWithPassword({
     email,
     password
   });
@@ -199,7 +202,7 @@ async function adminLogin(email, password) {
     return;
   }
 
-  const { data: factors, error: factorError } =
+  const { data, error: factorError } =
     await supabaseClient.auth.mfa.listFactors();
 
   if (factorError) {
@@ -207,15 +210,30 @@ async function adminLogin(email, password) {
     return;
   }
 
-  const verified = factors.totp.find(f => f.status === "verified");
+  const verified = data.totp.find(f => f.status === "verified");
 
   if (!verified) {
-    alert("Authenticator setup is not completed yet.");
+    await setupAdminAuthenticator();
     return;
   }
 
-  alert("Password accepted. Authenticator OTP verification is the next step.");
+  pendingFactorId = verified.id;
+
+  const { data: challenge, error: challengeError } =
+    await supabaseClient.auth.mfa.challenge({
+      factorId: pendingFactorId
+    });
+
+  if (challengeError) {
+    alert("OTP challenge failed: " + challengeError.message);
+    return;
+  }
+
+  pendingChallengeId = challenge.id;
+
+  document.getElementById("mfa-verify").style.display = "block";
 }
+
 async function setupAdminAuthenticator() {
   const { data, error } = await supabaseClient.auth.mfa.enroll({
     factorType: "totp",
@@ -227,12 +245,56 @@ async function setupAdminAuthenticator() {
     return;
   }
 
-  const qr = document.createElement("div");
-  qr.innerHTML = `
-    <h3>Scan this QR Code</h3>
-    <img src="${data.totp.qr_code}" alt="Authenticator QR Code">
-    <p>Secret: ${data.totp.secret}</p>
-  `;
+  pendingFactorId = data.id;
 
-  document.body.appendChild(qr);
+  document.getElementById("mfa-qr").innerHTML =
+    `<img src="${data.totp.qr_code}" alt="Authenticator QR Code">`;
+
+  document.getElementById("mfa-setup").style.display = "block";
+}
+
+async function verifyAdminSetup() {
+  const code = document.getElementById("setup-otp").value.trim();
+
+  const { data: challenge, error: challengeError } =
+    await supabaseClient.auth.mfa.challenge({
+      factorId: pendingFactorId
+    });
+
+  if (challengeError) {
+    alert("Challenge failed: " + challengeError.message);
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.mfa.verify({
+    factorId: pendingFactorId,
+    challengeId: challenge.id,
+    code
+  });
+
+  if (error) {
+    alert("OTP verification failed: " + error.message);
+    return;
+  }
+
+  document.getElementById("mfa-setup").style.display = "none";
+  alert("Google Authenticator setup successful!");
+}
+
+async function verifyAdminLogin() {
+  const code = document.getElementById("admin-otp").value.trim();
+
+  const { error } = await supabaseClient.auth.mfa.verify({
+    factorId: pendingFactorId,
+    challengeId: pendingChallengeId,
+    code
+  });
+
+  if (error) {
+    alert("OTP verification failed: " + error.message);
+    return;
+  }
+
+  document.getElementById("mfa-verify").style.display = "none";
+  alert("BD MART Admin Login Successful!");
 }
