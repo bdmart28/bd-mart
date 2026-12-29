@@ -1,3 +1,10 @@
+const SUPABASE_URL = "https://nzmnzfvwzjfuvkvbjzgw.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Fc5l3r8B8tIxRuZC3blD4Q_lMX0BJWS";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 const products = [
   {name:"Smart Watch",price:1500,category:"Electronics",image:"smart-watch.jpg"},
   {name:"Headphone",price:1200,category:"Electronics",image:"headphone.jpg"},
