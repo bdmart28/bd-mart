@@ -300,3 +300,43 @@ document.getElementById("admin-login").style.display = "none";
 document.getElementById("admin-dashboard").style.display = "block";
 alert("BD MART Admin Login Successful!");
 }
+async function loadOrders() {
+  const content = document.getElementById("admin-content");
+
+  content.textContent = "Loading orders...";
+
+  const { data, error } = await supabaseClient
+    .from("orders")
+    .select("*")
+    .order("id", { ascending: false });
+
+  if (error) {
+    content.textContent = "Error: " + error.message;
+    return;
+  }
+
+  content.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    content.textContent = "No customer orders found.";
+    return;
+  }
+
+  data.forEach(order => {
+    const item = document.createElement("div");
+    item.style.border = "1px solid #ccc";
+    item.style.padding = "12px";
+    item.style.margin = "10px 0";
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Order ID: " + order.id +
+      " | Name: " + order.customer_name +
+      " | Phone: " + order.customer_phone +
+      " | Address: " + order.customer_address +
+      " | Total: ৳" + order.total_amount;
+
+    item.appendChild(details);
+    content.appendChild(item);
+  });
+}
