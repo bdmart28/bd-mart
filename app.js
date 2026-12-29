@@ -237,7 +237,7 @@ async function adminLogin(email, password) {
 async function setupAdminAuthenticator() {
   const { data, error } = await supabaseClient.auth.mfa.enroll({
     factorType: "totp",
-    friendlyName: "BD MART Admin"
+    friendlyName: "BD MART Admin 2"
   });
 
   if (error) {
