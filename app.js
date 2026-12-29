@@ -188,3 +188,17 @@ async function placeOrder() {
   document.getElementById("customer-address").value = "";
   document.getElementById("checkout-form").style.display = "none";
 }
+// ADMIN LOGIN
+async function adminLogin(email, password) {
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    alert("Login failed: " + error.message);
+    return;
+  }
+
+  alert("Admin login successful!");
+}
