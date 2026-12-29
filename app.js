@@ -138,8 +138,5 @@ function checkout() {
     return;
   }
 
-  alert("Checkout successful! Thank you for shopping with BD MART.");
-
-  cart = [];
-  updateCart();
+  document.getElementById("checkout-form").style.display = "block";
 }
