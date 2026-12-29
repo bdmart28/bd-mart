@@ -147,7 +147,7 @@ function checkout() {
 
   document.getElementById("checkout-form").style.display = "block";
 }
-function placeOrder() {
+async function placeOrder() {
   const name = document.getElementById("customer-name").value.trim();
   const phone = document.getElementById("customer-phone").value.trim();
   const address = document.getElementById("customer-address").value.trim();
@@ -162,7 +162,23 @@ function placeOrder() {
     return;
   }
 
-  alert("Order placed successfully! Thank you, " + name + ".");
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+  const { error } = await supabaseClient
+    .from("orders")
+    .insert([{
+      customer_name: name,
+      customer_phone: phone,
+      customer_address: address,
+      total_amount: total
+    }]);
+
+  if (error) {
+    alert("Order failed: " + error.message);
+    return;
+  }
+
+  alert("Order saved successfully! Thank you, " + name + ".");
 
   cart = [];
   updateCart();
