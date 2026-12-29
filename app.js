@@ -140,3 +140,28 @@ function checkout() {
 
   document.getElementById("checkout-form").style.display = "block";
 }
+function placeOrder() {
+  const name = document.getElementById("customer-name").value.trim();
+  const phone = document.getElementById("customer-phone").value.trim();
+  const address = document.getElementById("customer-address").value.trim();
+
+  if (!name || !phone || !address) {
+    alert("Please fill in all information.");
+    return;
+  }
+
+  if (cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  alert("Order placed successfully! Thank you, " + name + ".");
+
+  cart = [];
+  updateCart();
+
+  document.getElementById("customer-name").value = "";
+  document.getElementById("customer-phone").value = "";
+  document.getElementById("customer-address").value = "";
+  document.getElementById("checkout-form").style.display = "none";
+}
