@@ -33,10 +33,7 @@ const products = [
 ];
 let selectedCategory = "All";
 
-function filterProducts(category) {
-  selectedCategory = category;
-  renderProducts();
-}
+
 let cart = [];
 
 function showProducts(list = products) {
