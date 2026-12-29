@@ -216,3 +216,23 @@ async function adminLogin(email, password) {
 
   alert("Password accepted. Authenticator OTP verification is the next step.");
 }
+async function setupAdminAuthenticator() {
+  const { data, error } = await supabaseClient.auth.mfa.enroll({
+    factorType: "totp",
+    friendlyName: "BD MART Admin"
+  });
+
+  if (error) {
+    alert("MFA setup failed: " + error.message);
+    return;
+  }
+
+  const qr = document.createElement("div");
+  qr.innerHTML = `
+    <h3>Scan this QR Code</h3>
+    <img src="${data.totp.qr_code}" alt="Authenticator QR Code">
+    <p>Secret: ${data.totp.secret}</p>
+  `;
+
+  document.body.appendChild(qr);
+}
