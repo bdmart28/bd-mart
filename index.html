@@ -128,6 +128,25 @@
   </button>
     </div>
   </section>
+  <div id="admin-dashboard" style="display:none; padding:20px;">
+  <h2>BD MART Admin Dashboard</h2>
+
+  <h3>Welcome, Admin!</h3>
+
+  <button onclick="loadOrders()">
+    View Customer Orders
+  </button>
+
+  <button onclick="showAddProduct()">
+    Add New Product
+  </button>
+
+  <button onclick="adminLogout()">
+    Logout
+  </button>
+
+  <div id="admin-content"></div>
+  </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app.js?v=11"></script>
 </body>
