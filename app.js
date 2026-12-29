@@ -88,6 +88,7 @@ function addToCart(name) {
   cart.push(product);
   updateCart();
   alert(name + " added to cart!");
+  closeProductDetails();
 }
 
 function updateCart() {
