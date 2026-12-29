@@ -31,7 +31,12 @@ const products = [
   {name:"Building Blocks",price:650,category:"Toys",image:"building-blocks.jpg"},
   {name:"Teddy Bear",price:800,category:"Toys",image:"teddy-bear.jpg"}
 ];
+let selectedCategory = "All";
 
+function filterProducts(category) {
+  selectedCategory = category;
+  renderProducts();
+}
 let cart = [];
 
 function showProducts(list = products) {
