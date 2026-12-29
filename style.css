@@ -215,3 +215,24 @@ footer {
 .product-modal-content button {
   cursor: pointer;
 }
+.cart-item {
+  background: white;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.cart-item h3 {
+  color: #16833b;
+  margin-bottom: 8px;
+}
+
+.cart-item button {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
