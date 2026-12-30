@@ -340,3 +340,20 @@ async function loadOrders() {
     content.appendChild(item);
   });
 }
+function showAddProduct() {
+  const content = document.getElementById("admin-content");
+
+  content.innerHTML = `
+    <h3>Add New Product</h3>
+
+    <input id="new-product-name" placeholder="Product Name">
+
+    <input id="new-product-price" type="number" placeholder="Price">
+
+    <input id="new-product-category" placeholder="Category">
+
+    <input id="new-product-image" placeholder="Image File Name">
+
+    <button onclick="saveNewProduct()">Save Product</button>
+  `;
+}
