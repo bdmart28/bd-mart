@@ -357,3 +357,28 @@ function showAddProduct() {
     <button onclick="saveNewProduct()">Save Product</button>
   `;
 }
+async function saveNewProduct() {
+  const name = document.getElementById("new-product-name").value.trim();
+  const price = Number(document.getElementById("new-product-price").value);
+  const category = document.getElementById("new-product-category").value.trim();
+  const image = document.getElementById("new-product-image").value.trim();
+
+  if (!name || !price || price <= 0 || !category) {
+    alert("Please enter valid product details.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("products")
+    .insert([{ name, price, category, image }]);
+
+  if (error) {
+    alert("Product save failed: " + error.message);
+    return;
+  }
+
+  products.push({ name, price, category, image });
+
+  showProducts();
+  alert("Product added successfully!");
+}
