@@ -138,6 +138,7 @@ function filterCategory(category) {
 document.addEventListener("DOMContentLoaded", function() {
   showProducts();
   updateCart();
+  loadProductsFromDatabase();
 });
 function checkout() {
   if (cart.length === 0) {
