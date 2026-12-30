@@ -401,7 +401,7 @@ async function loadProductsFromDatabase() {
         name: item.name,
         price: Number(item.price),
         category: item.category,
-        image: item.image || ""
+        image: item.image || "samsung-mobile.png"
       });
     }
   });
