@@ -382,3 +382,28 @@ async function saveNewProduct() {
   showProducts();
   alert("Product added successfully!");
 }
+async function loadProductsFromDatabase() {
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("*");
+
+  if (error) {
+    console.log("Product loading error:", error.message);
+    return;
+  }
+
+  data.forEach(item => {
+    const exists = products.some(p => p.name === item.name);
+
+    if (!exists) {
+      products.push({
+        name: item.name,
+        price: Number(item.price),
+        category: item.category,
+        image: item.image || ""
+      });
+    }
+  });
+
+  showProducts();
+}
